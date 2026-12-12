@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="1200" height="760" fill="#FFFFFF"/>
+<rect width="1200" height="64" fill="#F3E7E1"/>
+<line y1="64" x2="1200" y2="64" stroke="#B9B8B3"/>
+<text x="24" y="42" font-family="Georgia, serif" font-size="28" fill="#242424">Leave Management</text>
+<text x="940" y="40" font-family="Inter, Arial" font-size="14" fill="#666666">Northstar Technologies | HR Portal</text>
+<rect y="64" width="220" height="696" fill="#EFEEE9"/>
+<rect y="82" width="220" height="36" fill="#F3E7E1"/>
+<rect width="3" y="82" height="36" fill="#B56E50"/>
+<text x="20" y="106" font-family="Inter, Arial" font-size="15" fill="#242424">Dashboard</text><text x="20" y="150" font-family="Inter, Arial" font-size="15" fill="#242424">Employees</text><text x="20" y="194" font-family="Inter, Arial" font-size="15" fill="#242424">Leave requests</text><text x="20" y="238" font-family="Inter, Arial" font-size="15" fill="#242424">Reports</text><text x="20" y="282" font-family="Inter, Arial" font-size="15" fill="#242424">Settings</text>
+<rect x="250" y="90" width="290" height="90" fill="#fff" stroke="#B9B8B3"/><text x="266" y="120" font-family="Inter, Arial" font-size="12" fill="#666666">Pending requests</text><text x="266" y="160" font-family="Georgia, serif" font-size="30" fill="#B56E50">8</text><rect x="560" y="90" width="290" height="90" fill="#fff" stroke="#B9B8B3"/><text x="576" y="120" font-family="Inter, Arial" font-size="12" fill="#666666">Approved this month</text><text x="576" y="160" font-family="Georgia, serif" font-size="30" fill="#B56E50">23</text><rect x="870" y="90" width="290" height="90" fill="#fff" stroke="#B9B8B3"/><text x="886" y="120" font-family="Inter, Arial" font-size="12" fill="#666666">Team on leave today</text><text x="886" y="160" font-family="Georgia, serif" font-size="30" fill="#B56E50">4</text>
+<rect x="250" y="210" width="650" height="40" fill="#EFEEE9" stroke="#B9B8B3"/>
+<text x="260" y="236" font-family="Inter, Arial" font-size="15" font-weight="700" fill="#242424">Employee</text>
+<text x="430" y="236" font-family="Inter, Arial" font-size="15" font-weight="700" fill="#242424">Leave type</text>
+<text x="580" y="236" font-family="Inter, Arial" font-size="15" font-weight="700" fill="#242424">Dates</text>
+<text x="770" y="236" font-family="Inter, Arial" font-size="15" font-weight="700" fill="#242424">Status</text>
+<rect x="250" y="250" width="650" height="44" fill="#fff" stroke="#B9B8B3"/><text x="260" y="278" font-family="Inter, Arial" font-size="14" fill="#242424">Asha Menon</text><text x="430" y="278" font-family="Inter, Arial" font-size="14" fill="#242424">Annual leave</text><text x="580" y="278" font-family="Inter, Arial" font-size="14" fill="#242424">24-28 Nov 2026</text><text x="770" y="278" font-family="Inter, Arial" font-size="14" fill="#242424">Pending</text><rect x="250" y="294" width="650" height="44" fill="#fff" stroke="#B9B8B3"/><text x="260" y="322" font-family="Inter, Arial" font-size="14" fill="#242424">Dev Patel</text><text x="430" y="322" font-family="Inter, Arial" font-size="14" fill="#242424">Sick leave</text><text x="580" y="322" font-family="Inter, Arial" font-size="14" fill="#242424">02-03 Dec 2026</text><text x="770" y="322" font-family="Inter, Arial" font-size="14" fill="#242424">Approved</text><rect x="250" y="338" width="650" height="44" fill="#fff" stroke="#B9B8B3"/><text x="260" y="366" font-family="Inter, Arial" font-size="14" fill="#242424">Meera Iyer</text><text x="430" y="366" font-family="Inter, Arial" font-size="14" fill="#242424">Annual leave</text><text x="580" y="366" font-family="Inter, Arial" font-size="14" fill="#242424">10-14 Nov 2026</text><text x="770" y="366" font-family="Inter, Arial" font-size="14" fill="#242424">Approved</text><rect x="250" y="382" width="650" height="44" fill="#fff" stroke="#B9B8B3"/><text x="260" y="410" font-family="Inter, Arial" font-size="14" fill="#242424">Rahul Verma</text><text x="430" y="410" font-family="Inter, Arial" font-size="14" fill="#242424">Parental leave</text><text x="580" y="410" font-family="Inter, Arial" font-size="14" fill="#242424">01 Dec - 28 Feb</text><text x="770" y="410" font-family="Inter, Arial" font-size="14" fill="#242424">Pending</text><rect x="250" y="426" width="650" height="44" fill="#fff" stroke="#B9B8B3"/><text x="260" y="454" font-family="Inter, Arial" font-size="14" fill="#242424">Nisha Rao</text><text x="430" y="454" font-family="Inter, Arial" font-size="14" fill="#242424">Casual leave</text><text x="580" y="454" font-family="Inter, Arial" font-size="14" fill="#242424">18 Nov 2026</text><text x="770" y="454" font-family="Inter, Arial" font-size="14" fill="#242424">Rejected</text>
+<rect x="250" y="500" width="650" height="200" fill="#fff" stroke="#B9B8B3"/>
+<text x="266" y="530" font-family="Inter, Arial" font-size="15" font-weight="700" fill="#242424">Request details</text>
+<text x="266" y="562" font-family="Inter, Arial" font-size="14" fill="#666666">Employee: Asha Menon (E-1001), Engineering</text>
+<text x="266" y="592" font-family="Inter, Arial" font-size="14" fill="#666666">Type: Annual leave   Days: 5   Balance after: 12</text>
+<text x="266" y="622" font-family="Inter, Arial" font-size="14" fill="#666666">Reason: Family function in Coimbatore</text>
+<rect x="700" y="640" width="90" height="40" fill="#EFEEE9" stroke="#B9B8B3"/>
+<text x="722" y="666" font-family="Inter, Arial" font-size="14" fill="#242424">Reject</text>
+<rect x="806" y="640" width="84" height="40" fill="#B56E50"/>
+<text x="822" y="666" font-family="Inter, Arial" font-size="14" fill="#FFFFFF">Approve</text>
+<rect x="930" y="210" width="250" height="490" fill="#fff" stroke="#B9B8B3"/>
+<text x="946" y="240" font-family="Inter, Arial" font-size="15" font-weight="700" fill="#242424">Team calendar</text>
+<text x="946" y="590" font-family="Inter, Arial" font-size="12" fill="#666666">Bars show booked</text>
+<text x="946" y="608" font-family="Inter, Arial" font-size="12" fill="#666666">leave in November</text>
+</svg>

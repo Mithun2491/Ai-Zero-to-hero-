@@ -1,0 +1,8 @@
+Refine the leave app for accessibility and clarity:
+
+1. Every input gets a visible label (placeholder alone is not enough).
+2. Focus states must be visible on all buttons and inputs (2px outline).
+3. Status badges need text, not just colour (Pending/Approved/Rejected words).
+4. Error message when end date is before start date: "End date must be on or
+   after the start date."
+5. Increase body text to at least 16px and check contrast on badges.

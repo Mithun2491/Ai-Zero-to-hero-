@@ -1,0 +1,24 @@
+{
+  "objective": "Find open project tasks",
+  "status": "complete",
+  "steps": [
+    {
+      "tool": "list_open_tasks",
+      "observed_count": 2
+    }
+  ],
+  "result": [
+    {
+      "id": "NS-101",
+      "title": "Confirm acceptance criteria",
+      "status": "open",
+      "owner": "Asha"
+    },
+    {
+      "id": "NS-103",
+      "title": "Test the employee filter",
+      "status": "open",
+      "owner": "Rahul"
+    }
+  ]
+}

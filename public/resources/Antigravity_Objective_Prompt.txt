@@ -1,0 +1,12 @@
+Objective: add search and department/status filters to the employee list in
+this repository, without changing any other behaviour.
+
+Acceptance criteria
+1. GET / with ?q= filters case-insensitively over name and email.
+2. ?department= and ?status= filter exactly; empty values mean "all".
+3. Filters combine with AND logic and survive in the URL (shareable links).
+4. The list shows a result count.
+5. All existing behaviour and tests keep passing.
+
+Plan first: reply with the files you intend to change and the test you will run.
+Do not edit files until the plan is approved.

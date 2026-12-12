@@ -1,0 +1,41 @@
+Northstar Technologies — Weekly Project Sync
+Date: 11 November 2026, 10:00-10:45 IST
+Attendees: Asha Menon (Engineering), Meera Iyer (Design), Rahul Verma (QA),
+Kabir Singh (Support), Joel Mathew (Sales), Priya Nair (Engineering)
+
+Asha: Thanks everyone. The employee API endpoint shipped on Monday, so T-002 is
+closed. Search filter performance is still in progress; the index on the email
+column helped, but the combined filter path is still slow on large lists.
+
+Meera: Design review for the onboarding flow finished last week. T-001 closed.
+I have started the leave module UI polish - T-006 - and I need final copy for
+the empty states by Friday.
+
+Rahul: Regression pack for 2.4 is done - T-003 closed. One problem: the auth
+test has been flaky three runs in a row, so I opened T-011 as overdue. It blocks
+our confidence in the nightly suite.
+
+Kabir: Release notes published - T-005 closed. Customers are asking about the
+new filters, so the FAQ refresh T-009 is now a priority for next week.
+
+Joel: Sales deck data update T-010 is pending; I need December numbers from
+Finance before I can finish. Onboarding email sequence T-013 can wait until the
+deck is done.
+
+Priya: Deprecating the legacy endpoint T-012 is overdue because two internal
+scripts still call it. Dev is on leave this week, so I will pick it up.
+
+Decisions:
+1. Priya takes over T-012 from Dev and targets 26 November.
+2. Rahul and Asha pair on the flaky auth test T-011 before Friday.
+3. FAQ refresh T-009 moves ahead of the sales deck for Support.
+4. Release 2.4.1 stays scoped to bug fixes only - no new features.
+
+Action items:
+- Priya - migrate internal scripts off the legacy endpoint - 26 Nov
+- Rahul - stabilise flaky auth test with Asha - 14 Nov
+- Kabir - draft FAQ refresh using new filter behaviour - 21 Nov
+- Meera - request empty-state copy from Joel - 14 Nov
+- Joel - chase Finance for December sales figures - 18 Nov
+
+Next sync: 18 November 2026, 10:00 IST.

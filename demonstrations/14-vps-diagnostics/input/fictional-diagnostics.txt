@@ -1,0 +1,14 @@
+FICTIONAL SAMPLE — not a live VPS result
+=== Disk ===
+Filesystem Size Used Avail Use% Mounted on
+/dev/vda1  40G  26G   12G  69% /
+=== Memory ===
+              total        used        free      available
+Mem:           8Gi        3Gi         1Gi        4Gi
+=== Running services ===
+nginx.service loaded active running
+cron.service loaded active running
+=== nginx service ===
+active
+=== Local application health ===
+HTTP 200

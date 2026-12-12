@@ -1,0 +1,17 @@
+Subject: Quick idea for Northstar's dispatch reporting (example)
+
+Hi Deepa,
+
+I noticed BrightPath's operations team runs weekly dispatch reviews. Companies
+in a similar position usually spend 3-4 hours assembling the same summary by
+hand.
+
+We built a sample report showing on-time percentage, average delay and
+exception counts from one week of fictional data. Happy to walk you through it
+in 15 minutes this week.
+
+Would Thursday 11:00 or Friday 15:00 work?
+
+Best,
+Joel Mathew
+Northstar Technologies (fictional)

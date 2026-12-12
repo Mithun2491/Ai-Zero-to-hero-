@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Employee Management System</title>
+  <style>
+    body { font-family: Georgia, serif; background: #FAF9F6; color: #242424; margin: 0; }
+    header { background: #EFEEE9; padding: 18px 28px; border-bottom: 1px solid #D8D7D2; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 20px; }
+    form.filters { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    form.filters input, form.filters select { padding: 8px 10px; border: 1px solid #D8D7D2; border-radius: 6px; font-size: 14px; background: #fff; }
+    form.filters button { padding: 8px 16px; background: #B56E50; color: #fff; border: 0; border-radius: 6px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #D8D7D2; }
+    th, td { border-bottom: 1px solid #D8D7D2; padding: 9px 12px; text-align: left; font-size: 14px; }
+    th { background: #EFEEE9; }
+    .chip { padding: 2px 10px; border-radius: 10px; font-size: 12px; background: #F3E7E1; }
+    .count { font-size: 13px; color: #666; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header><h1>Employee Management System</h1></header>
+  <main>
+    <form class="filters" method="get" action="">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search name or email…">
+      <select name="department">
+        <option value="">All departments</option>
+        {% for value, label in departments %}
+        <option value="{{ value }}" {% if value == selected_department %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <select name="status">
+        <option value="">All statuses</option>
+        {% for value, label in statuses %}
+        <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Apply</button>
+      <a href="{% url 'employee_list' %}" style="align-self:center;font-size:13px;">Reset</a>
+    </form>
+    <div class="count">{{ employees|length }} employee{{ employees|length|pluralize }}</div>
+{% if employees %}
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Department</th><th>Status</th><th>Joined</th></tr>
+      </thead>
+      <tbody>
+      {% for e in employees %}
+        <tr>
+          <td>{{ e.name }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.department }}</td>
+          <td><span class="chip">{{ e.status }}</span></td>
+          <td>{{ e.joined_on }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+{% else %}
+    <p>No employees match your filters.</p>
+{% endif %}
+  </main>
+</body>
+</html>

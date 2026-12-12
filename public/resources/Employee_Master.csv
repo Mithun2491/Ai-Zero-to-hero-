@@ -1,0 +1,21 @@
+employee_id,name,email,department,status,joined_on,annual_salary_inr
+E-1001,Asha Menon,asha@northstar.example,Engineering,Active,2023-04-12,95000
+E-1002,Rahul Verma,rahul@northstar.example,QA,On leave,2022-11-02,78000
+E-1003,Priya Nair,priya@northstar.example,Engineering,Active,2024-01-22,92000
+E-1004,Kabir Singh,kabir@northstar.example,Support,Active,2021-07-30,64000
+E-1005,Meera Iyer,meera@northstar.example,Design,Active,2023-09-05,81000
+E-1006,Joel Mathew,joel@northstar.example,Sales,Inactive,2020-02-18,70000
+E-1007,Sara Khan,sara@northstar.example,QA,Active,2024-06-01,76000
+E-1008,Dev Patel,dev@northstar.example,Engineering,On leave,2022-03-14,88000
+E-1009,Nisha Rao,nisha@northstar.example,Design,Active,2024-08-19,79000
+E-1010,Vikram Shah,vikram@northstar.example,Sales,Active,2023-01-09,72000
+E-1011,Tara Bose,tara@northstar.example,Support,Active,2024-03-11,61000
+E-1012,Imran Sheikh,imran@northstar.example,Engineering,Active,2021-05-27,97000
+E-1013,Leah Thomas,leah@northstar.example,QA,Active,2023-12-04,77000
+E-1014,Rohan Gupta,rohan@northstar.example,Sales,Active,2022-06-15,74000
+E-1015,Anita Desai,anita@northstar.example,Design,On leave,2021-10-01,83000
+E-1016,George Mathew,george@northstar.example,Support,Active,2023-07-21,63000
+E-1017,Isha Kapoor,isha@northstar.example,Engineering,Active,2024-10-14,90000
+E-1018,Farhan Ali,farhan@northstar.example,QA,Active,2022-02-08,75000
+E-1019,Divya Menon,divya@northstar.example,Sales,Active,2024-05-20,71000
+E-1020,Peter Dsouza,peter@northstar.example,Support,Inactive,2020-09-13,60000

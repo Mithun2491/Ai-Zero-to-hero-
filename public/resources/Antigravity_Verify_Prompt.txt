@@ -1,0 +1,9 @@
+Verify your own work with evidence before reporting success.
+
+Provide:
+1. The exact test command you ran and its full output tail (pass counts).
+2. The list of files you changed (git status --short).
+3. Manual check: three example URLs and what each returned.
+4. Anything you did NOT do, or assumptions you made.
+
+If any acceptance criterion is unmet, say so plainly instead of claiming done.

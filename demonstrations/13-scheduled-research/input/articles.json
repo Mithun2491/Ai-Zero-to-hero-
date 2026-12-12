@@ -1,0 +1,5 @@
+[
+  {"id":"demo-001","title":"Fictional release: evaluation guide","summary":"A fictional team published an evaluation checklist.","url":"https://example.com/demo-001"},
+  {"id":"demo-002","title":"Fictional release: agent testing","summary":"A fictional team documented bounded agent testing.","url":"https://example.com/demo-002"},
+  {"id":"demo-001","title":"Fictional release: evaluation guide","summary":"Duplicate test record.","url":"https://example.com/demo-001"}
+]

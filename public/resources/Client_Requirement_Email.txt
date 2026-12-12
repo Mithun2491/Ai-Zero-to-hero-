@@ -1,0 +1,23 @@
+From: deepa.menon@brightpath.example
+To: accounts@northstar.example
+Subject: Requirement: weekly dispatch summary for our ops dashboard
+
+Hi Northstar team,
+
+We are evaluating your reporting add-on for our dispatch operations. Before we
+can proceed with procurement, we need confirmation of the following:
+
+1. Can the weekly summary be delivered as both PDF and XLSX?
+2. Does the report include on-time percentage and average delay in minutes?
+3. What is the turnaround time from data cut-off to report delivery?
+4. Is there an API endpoint we can pull the same data from?
+5. What are the costs for 250 seats on an annual contract?
+
+Our data cut-off is Saturday 18:00 IST. We would like a sample report based on
+one week of fictional data before the commercial conversation.
+
+Could you respond by Thursday? Our operations review is on Friday morning.
+
+Regards,
+Deepa Menon
+Head of Operations, BrightPath Logistics (fictional)

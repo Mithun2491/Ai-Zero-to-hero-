@@ -1,0 +1,17 @@
+Build an internal Leave Management web app for a 200-person company.
+
+Who it is for: employees requesting leave and managers approving it.
+
+Must have
+1. Request form: employee name, leave type (casual/sick/earned), start date,
+   end date, reason (max 200 characters).
+2. List of my requests with status: Pending / Approved / Rejected.
+3. Manager view: pending requests with Approve and Reject buttons.
+4. Balance display: casual 10, sick 12, earned 15 days per year.
+5. Simple role switch between Employee and Manager for the demo.
+
+Constraints
+- Clean professional look, warm neutral palette (avoid neon/purple gradients).
+- Accessible: labels on every input, visible focus states, keyboard usable.
+- No real authentication - a demo role toggle is fine.
+- Use sample data so the app works on first load.

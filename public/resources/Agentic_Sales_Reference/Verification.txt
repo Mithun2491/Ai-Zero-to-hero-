@@ -1,0 +1,5 @@
+Prepared reference; not a live AI result.
+6 valid records; no missing fields.
+Monthly: 320000 + 346000 + 294000 = 960000 INR.
+Products: Laptop 600000 + Monitor 360000 = 960000 INR.
+Original input was not modified; no external action occurred.

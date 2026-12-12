@@ -1,0 +1,8 @@
+Add a department filter to the leave request list.
+
+Requirements
+- Dropdown with: All departments, Engineering, QA, Design, Support, Sales.
+- Filtering applies immediately when the dropdown changes.
+- Show the filtered count under the list, e.g. "4 of 12 requests".
+- Reset link clears the filter and the search box together.
+- Keep existing styling; no redesign.

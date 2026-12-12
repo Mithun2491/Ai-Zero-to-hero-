@@ -1,0 +1,16 @@
+task_id,title,department,assignee,status,priority,due_date,hours_spent
+T-001,Design review for onboarding flow,Design,Meera Iyer,Completed,High,2026-11-07,12
+T-002,Employee API endpoint,Engineering,Asha Menon,Completed,High,2026-11-10,16
+T-003,Write regression test pack,QA,Rahul Verma,Completed,Medium,2026-11-12,10
+T-004,Migrate staging database,Engineering,Dev Patel,Completed,High,2026-11-14,8
+T-005,Publish release notes 2.4,Support,Kabir Singh,Completed,Low,2026-11-15,3
+T-006,Leave module UI polish,Design,Meera Iyer,In progress,Medium,2026-11-21,6
+T-007,Search filter performance pass,Engineering,Asha Menon,In progress,Medium,2026-11-24,5
+T-008,Accessibility audit round 2,QA,Rahul Verma,In progress,High,2026-11-26,4
+T-009,Customer FAQ refresh,Support,Kabir Singh,Pending,Low,2026-11-28,0
+T-010,Sales deck data update,Sales,Joel Mathew,Pending,Medium,2026-11-30,0
+T-011,Fix flaky auth test,QA,Sara Khan,Overdue,High,2026-11-05,7
+T-012,Deprecate legacy endpoint,Engineering,Dev Patel,Overdue,Medium,2026-11-08,2
+T-013,Onboarding email sequence,Sales,Joel Mathew,Pending,Low,2026-12-05,0
+T-014,Dashboard chart polish,Design,Meera Iyer,Pending,Medium,2026-12-03,0
+T-015,Quarterly security review,Engineering,Asha Menon,In progress,High,2026-12-01,9

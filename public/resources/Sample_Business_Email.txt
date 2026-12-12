@@ -1,0 +1,16 @@
+Subject: Follow-up — Employee Management System demo, next steps
+
+Hi Priya,
+
+Thank you for your time this morning. As agreed, here is a short recap:
+
+- We demonstrated search and department filters on the employee list.
+- Your team asked about bulk CSV import; that is a phase-2 item.
+- Rahul will send the regression test results by Wednesday.
+
+Could you confirm the seat count (250) and your target go-live date? Once we
+have both, I will send the commercial proposal within one business day.
+
+Best regards,
+Asha Menon
+Account Engineering, Northstar Technologies (fictional)

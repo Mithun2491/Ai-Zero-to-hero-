@@ -1,0 +1,13 @@
+Verify the leave management app in the browser and report evidence.
+
+Check each item and paste the exact result:
+1. Open the app. Does the request form render without console errors?
+2. Submit a valid request. Does it appear in "My requests" as Pending?
+3. Switch to Manager. Does the request show in the pending queue?
+4. Approve it. Does the status change to Approved in both views?
+5. Set end date before start date. Is the error message shown?
+6. Apply the department filter. Does the count update?
+7. Tab through the form. Are focus indicators visible?
+
+Report format: table with Check | Result (Pass/Fail) | Evidence (text or URL).
+Do not claim a pass without evidence from the running page.

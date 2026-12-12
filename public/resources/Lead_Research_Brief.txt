@@ -1,0 +1,26 @@
+LEAD RESEARCH BRIEF — Northstar Technologies (fictional)
+Prepared for: Business Development team
+
+Ideal customer profile
+- Company size: 100-1,500 employees
+- Industries (priority order): logistics, healthcare, fintech, retail, manufacturing
+- Region: India
+- Signal: publicly stated interest in automation, AI adoption, or manual-process pain
+
+Must have for every row
+- Company name, industry, employee estimate, city
+- One concrete reason they fit (from a public source)
+- Source link for that reason (must open in a browser)
+- Suggested contact role (title only — NEVER invent personal emails)
+
+Scoring
+- 9-10: strong fit + clear signal
+- 7-8: good fit, signal indirect
+- 6: partial fit, needs qualificationDeliverable
+- Ranked table, top 10 leads, plus a CSV export
+- Short summary: patterns across the list and suggested next action
+
+Hard rules
+- Do not fabricate companies, people, emails, numbers or quotes
+- If a claim cannot be sourced, leave the cell empty and say why
+- Every source link must be checked before the list is delivered

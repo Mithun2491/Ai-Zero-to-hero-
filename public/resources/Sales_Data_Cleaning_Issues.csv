@@ -1,0 +1,11 @@
+order_id,customer , amount ,region,order_date,notes
+1001,BrightPath,12500.50,north,2026-10-02,extra spaces in header
+1002,Coral Creek,N/A,south,2026-10-03,missing amount
+1003,Hexafield,8800,East ,2026-10-05,trailing space in region
+1004,NovaLedger,15200.75,west,10/06/2026,US date format
+1005,orbitserve,9900,NORTH,2026-10-07,inconsistent case
+1006,Pinecrest,4300.10,east,2026-10-08,
+1007,QuarryStone,22000,west,2026-10-09,large outlier - verify
+1008,Riverbend,-,south,2026-10-11,dash instead of number
+1009,Sunrise,6750.00,north,2026-10-12,
+1010,Tundra,5400,West,2026-10-13,capitalisation differs

@@ -1,0 +1,52 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+playwright-report/
+test-results/
+
+# Credentials, private keys and local configuration
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+credentials.json
+credentials.*
+*secret*
+service-account*.json
+.aws/
+.codex/
+.agents/
+
+# Private source exports and generated review captures
+Documents/
+.source-extract/
+source-review/
+docs/recording-previews/
+scripts/.check_bundle.mjs
+
+# Local state and logs
+*.sqlite3
+*.db
+*.log
+*.log.*
+preview_out.log
+preview_err.log
+.DS_Store
+Thumbs.db
