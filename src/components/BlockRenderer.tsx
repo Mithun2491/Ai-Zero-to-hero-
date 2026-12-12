@@ -3,11 +3,13 @@ import type { Block, DemoSpec, PromptDef } from '../data/types';
 import { promptMap } from '../data/prompts';
 import { Diagram } from './Diagrams';
 import { Interactive } from './Interactive';
+import { cleanAudienceText } from '../data/display';
 
 interface Props {
   block: Block;
   copy: (text: string, id: string) => void;
   copiedId: string | null;
+  audience?: boolean;
 }
 
 function ExpandableImage({ src, caption }: { src: string; caption: string }) {
@@ -69,10 +71,12 @@ function PromptCard({
   p,
   copy,
   copiedId,
+  audience,
 }: {
   p: PromptDef;
   copy: (t: string, id: string) => void;
   copiedId: string | null;
+  audience?: boolean;
 }) {
   const copied = copiedId === `prompt-${p.id}`;
   return (
@@ -97,8 +101,8 @@ function PromptCard({
         <dt>Steps</dt>
         <dd>
           <ol>
-            {p.steps.map((s, i) => (
-              <li key={i}>{s}</li>
+              {p.steps.map((s, i) => (
+                <li key={i}>{audience ? cleanAudienceText(s) : s}</li>
             ))}
           </ol>
         </dd>
@@ -116,8 +120,7 @@ function PromptCard({
             </dd>
           </>
         )}
-        <dt>Backup</dt>
-        <dd>{p.backup}</dd>
+        {!audience && <><dt>Backup</dt><dd>{p.backup}</dd></>}
       </dl>
     </div>
   );
@@ -127,10 +130,12 @@ function DemoBlock({
   d,
   copy,
   copiedId,
+  audience,
 }: {
   d: DemoSpec;
   copy: (t: string, id: string) => void;
   copiedId: string | null;
+  audience?: boolean;
 }) {
   const prompt = d.promptId ? promptMap[d.promptId] : undefined;
   const promptText = d.manualPrompt ?? prompt?.text ?? '';
@@ -139,7 +144,6 @@ function DemoBlock({
     <div className="demo-block">
       <div className="demo-head">
         <h3>{d.title}</h3>
-        <span className={`badge ${d.status}`}>{d.status}</span>
         {promptText && (
           <button
             className={`copy-btn${copied ? ' copied' : ''}`}
@@ -181,7 +185,7 @@ function DemoBlock({
           <div className="df-label">Step-by-step execution</div>
           <ol>
             {d.steps.map((s, i) => (
-              <li key={i}>{s}</li>
+              <li key={i}>{audience ? cleanAudienceText(s) : s}</li>
             ))}
           </ol>
         </div>
@@ -204,15 +208,15 @@ function DemoBlock({
           </ul>
         </div>
 
-        <div className="demo-field">
+        {!audience && <div className="demo-field">
           <div className="df-label">Presenter narration</div>
           <p>{d.narration}</p>
-        </div>
+        </div>}
 
-        <div className="demo-field">
+        {!audience && <div className="demo-field">
           <div className="df-label">Recording duration</div>
           <p>{d.duration}</p>
-        </div>
+        </div>}
 
         {d.references.length > 0 && (
           <div className="demo-field">
@@ -238,16 +242,16 @@ function DemoBlock({
           </div>
         </div>
 
-        <div className="demo-field">
+        {!audience && <div className="demo-field">
           <div className="df-label">Backup demonstration</div>
           <p>{d.backup}</p>
-        </div>
+        </div>}
       </div>
     </div>
   );
 }
 
-export function BlockRenderer({ block, copy, copiedId }: Props) {
+export function BlockRenderer({ block, copy, copiedId, audience }: Props) {
   switch (block.kind) {
     case 'prose':
       return (
@@ -309,11 +313,11 @@ export function BlockRenderer({ block, copy, copiedId }: Props) {
     case 'prompt': {
       const p = promptMap[block.promptId];
       if (!p) return <div className="pending-box">PROMPT NOT FOUND: {block.promptId}</div>;
-      return <PromptCard p={p} copy={copy} copiedId={copiedId} />;
+      return <PromptCard p={p} copy={copy} copiedId={copiedId} audience={audience} />;
     }
 
     case 'demo':
-      return <DemoBlock d={block.demo} copy={copy} copiedId={copiedId} />;
+      return <DemoBlock d={block.demo} copy={copy} copiedId={copiedId} audience={audience} />;
 
     case 'diagram':
       return <Diagram name={block.name} caption={block.caption} />;

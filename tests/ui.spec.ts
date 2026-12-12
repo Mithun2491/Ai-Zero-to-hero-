@@ -25,9 +25,10 @@ test('sidebar reaches every curriculum node including PENDING', async ({ page })
     const contentVisible = await page.locator('.content-inner > article > *').count();
     expect(pendingVisible + contentVisible).toBeGreaterThan(0);
   }
-  // PENDING placeholders render their dashed box
+  // Recovered topics remain navigable without showing internal status to the audience.
   await page.locator('.topic-item', { hasText: 'Trending GenAI Concepts You Should Know' }).click();
-  await expect(page.locator('.pending-box')).toContainText('Recovered outline — awaiting original source verification');
+  await expect(page.locator('.topic-header h1')).toHaveText('Trending GenAI Concepts You Should Know');
+  await expect(page.locator('.pending-box')).toHaveCount(0);
 });
 
 test('keyboard navigation, notes toggle and search', async ({ page }) => {
@@ -231,10 +232,15 @@ test('presentation mode hides instructor notes and progress advances', async ({ 
   const fillBefore = await page.locator('.progress-fill').evaluate((el) => el.style.width);
   await page.locator('.topbar .tb-btn', { hasText: 'Present' }).click();
   await expect(page.locator('.app')).toHaveClass(/presentation/);
-  await expect(page.locator('.notes').first()).toBeHidden();
+  await expect(page.locator('.notes')).toHaveCount(0);
   await page.keyboard.press('ArrowRight');
   const fillAfter = await page.locator('.progress-fill').evaluate((el) => el.style.width);
-  expect(fillAfter).not.toBe(fillBefore);
+  expect(fillAfter).toBe(fillBefore);
+  await expect(page.getByText(/Frame 2 \/ /)).toBeVisible();
+  const next = page.getByRole('button', { name: 'Next frame' });
+  while (await next.isEnabled()) await next.click();
+  await page.keyboard.press('ArrowRight');
+  expect(await page.locator('.progress-fill').evaluate((el) => el.style.width)).not.toBe(fillBefore);
   await page.keyboard.press('f');
 });
 
@@ -289,4 +295,54 @@ test('images expand and Escape closes them; topic navigation resets the tab', as
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await page.locator('.topic-item', { hasText: 'What is an LLM?' }).click();
   await expect(page.locator('.tab.active')).toHaveText('Presentation');
+});
+
+test('instructor notes persist, cancel, export and import without overwriting existing notes', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTitle('Instructor notes (N)').click();
+  const panel = page.getByRole('region', { name: 'Instructor notes' });
+  await panel.getByRole('button', { name: 'Edit' }).click();
+  await panel.getByLabel('Instructor notes', { exact: true }).fill('Edited narration\nSecond line');
+  await panel.getByLabel('Personal notes').fill('Personal preparation');
+  await expect(panel.getByRole('status')).toHaveText('Saved');
+  await panel.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.reload();
+  await page.getByTitle('Instructor notes (N)').click();
+  await expect(panel).toContainText('Edited narration');
+  await expect(panel).toContainText('Personal preparation');
+  await panel.getByRole('button', { name: 'Edit' }).click();
+  await panel.getByLabel('Personal notes').fill('Cancelled');
+  await panel.getByRole('button', { name: 'Cancel' }).click();
+  await expect(panel).toContainText('Personal preparation');
+  const downloadPromise = page.waitForEvent('download');
+  await panel.getByRole('button', { name: 'Export notes' }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('masterclass-notes.json');
+  await panel.locator('input[type=file]').setInputFiles({name:'notes.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,notes:{'sec-01/s01-opening':{instructor:'overwrite',personal:'overwrite'},'sec-02/s02-llm':{instructor:'imported',personal:'from backup'}}}))});
+  await expect(panel.getByRole('status')).toContainText('kept 1 existing');
+  await expect(panel).toContainText('Personal preparation');
+  await page.locator('.topic-item', { hasText: 'What is an LLM?' }).click();
+  await expect(panel).toContainText('imported');
+});
+
+test('recording mode persists and hides internal material across modules', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', {name:'Recording Mode'}).click();
+  await expect(page.getByRole('button', {name:'Recording Mode'})).toHaveAttribute('aria-pressed','true');
+  const topics = page.locator('.topic-item');
+  for (const viewport of [{width:1920,height:1080},{width:1366,height:768}]) {
+    await page.setViewportSize(viewport);
+    for (let i=0; i<await topics.count(); i++) {
+      await topics.nth(i).click();
+      await expect(page.locator('.topic-header h1')).not.toBeEmpty();
+      await expect(page.getByTitle('Instructor notes (N)')).toBeHidden();
+      await expect(page.locator('.pending-box')).toHaveCount(0);
+      await expect(page.locator('.notes')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+  await page.reload();
+  await expect(page.getByRole('button', {name:'Recording Mode'})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button', {name:'Recording Mode'}).click();
+  await expect(page.getByTitle('Instructor notes (N)')).toBeVisible();
 });

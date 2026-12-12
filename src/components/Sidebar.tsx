@@ -1,4 +1,5 @@
 import { sections } from '../data/curriculum';
+import { sectionTitle, topicTitle } from '../data/display';
 
 interface Props {
   open: boolean;
@@ -12,16 +13,15 @@ export function Sidebar({ open, activeId, onNavigate }: Props) {
   return (
     <nav className={`sidebar${open ? '' : ' collapsed'}`} aria-label="Curriculum navigation">
       <div className="sidebar-head">
-        <h1>AI Engineering &amp; Agentic Development</h1>
-        <div className="sub">Masterclass recording workspace · 60 min</div>
+        <h1>AI Engineering Masterclass</h1>
       </div>
 
       {sections.map((sec) => (
-        <div key={sec.id} className={`sidebar-section${sec.pending ? ' pending' : ''}`}>
+        <div key={sec.id} className="sidebar-section">
           <div className="sec-title">
             <span>
               {sec.number !== '—' ? `${sec.number}. ` : ''}
-              {sec.title.replace(/^Section \d+ — /, '')}
+              {sectionTitle(sec)}
             </span>
             <span className="sec-time">{sec.timeRange}</span>
           </div>
@@ -34,8 +34,7 @@ export function Sidebar({ open, activeId, onNavigate }: Props) {
                 onClick={() => onNavigate(idx)}
               >
                 <span>
-                  {t.pending && <span className="pending-dot">◆ </span>}
-                  {t.title}
+                  {topicTitle(t)}
                 </span>
                 {t.timestamp && <span className="ts">{t.timestamp}</span>}
               </button>

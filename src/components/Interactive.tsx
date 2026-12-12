@@ -264,7 +264,7 @@ function DeploymentPlanner() {
         </div>
       </div>
       <div className="deployment-checks">
-        <span>Verify before recording or production:</span>
+        <span>Verify before production:</span>
         <ul>{scenario.checks.map((check) => <li key={check}>{check}</li>)}</ul>
       </div>
     </div>

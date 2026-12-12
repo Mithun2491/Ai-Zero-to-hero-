@@ -1,0 +1,4 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch(); const p=await b.newPage(); await p.goto('http://127.0.0.1:5174/'); await p.getByRole('button',{name:'Recording Mode'}).click(); const items=p.locator('.topic-item'); let found=[];
+for(let i=0;i<await items.count();i++){await items.nth(i).click();await p.getByRole('button',{name:'Extended Reference'}).click(); const title=await p.locator('.topic-header h1').innerText();const text=await p.locator('.content-inner').innerText();for(const pattern of [/opening hook/i,/what we speak about/i,/student.only/i,/recording focus/i,/awaiting original/i,/ready to speak/i,/before recording/i,/during recording/i,/supporting evidence/i,/newsletter/i,/curriculum pending/i]){const m=text.match(pattern);if(m)found.push(`${title}: ${m[0]}`);}}
+console.log(found.length?found.join('\n'):'PASS: no audited internal phrases in any topic reference view.');await b.close();

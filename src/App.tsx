@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { allTopics } from './data/curriculum';
 import { Sidebar } from './components/Sidebar';
 import { TopicView } from './components/TopicView';
 import { SearchDialog } from './components/SearchDialog';
+import { InstructorNotes } from './components/InstructorNotes';
 
 export default function App() {
   const [topicIdx, setTopicIdx] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [notesOn, setNotesOn] = useState(false);
   const [present, setPresent] = useState(false);
+  const [recording, setRecording] = useState(() => localStorage.getItem('ai-masterclass.recording') === 'true');
   const [searchOpen, setSearchOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -80,14 +82,8 @@ export default function App() {
 
   const progress = allTopics.length > 1 ? (topicIdx / (allTopics.length - 1)) * 100 : 0;
 
-  const noteBlocks = useMemo(
-    () =>
-      current.topic.blocks.filter((b) => b.kind === 'notes').flatMap((b) => (b.kind === 'notes' ? b.text : [])),
-    [current],
-  );
-
   return (
-    <div className={`app${present ? ' presentation' : ''}`}>
+    <div className={`app${present ? ' presentation' : ''}${recording ? ' recording' : ''}`}>
       <Sidebar
         open={sidebarOpen}
         activeId={current.topic.id}
@@ -113,6 +109,7 @@ export default function App() {
           >
             Notes <span className="kbd">N</span>
           </button>
+          <button className={`tb-btn${recording ? ' on' : ''}`} aria-pressed={recording} onClick={() => setRecording((value) => { localStorage.setItem('ai-masterclass.recording', String(!value)); if (!value) setNotesOn(false); return !value; })}>Recording Mode</button>
           <button
             className={`tb-btn${present ? ' on' : ''}`}
             onClick={() => {
@@ -146,18 +143,10 @@ export default function App() {
               copy={copy}
               copiedId={copiedId}
               present={present}
+              recording={recording}
             />
           </div>
-          {notesOn && noteBlocks.length > 0 && (
-            <div className="notes">
-              <h4>Instructor notes</h4>
-              <ul>
-                {noteBlocks.map((n, i) => (
-                  <li key={i}>{n}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {notesOn && !recording && !present && <InstructorNotes key={`${current.section.id}/${current.topic.id}`} section={current.section} topic={current.topic} />}
         </div>
       </div>
 

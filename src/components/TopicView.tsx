@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { Block, DemoSpec, Section, Topic } from '../data/types';
 import { promptMap } from '../data/prompts';
 import { BlockRenderer } from './BlockRenderer';
+import { InstructorNotes } from './InstructorNotes';
+import { audienceBlocks, cleanAudienceText, sectionTitle, topicTitle } from '../data/display';
 
 interface Props {
   section: Section;
@@ -9,6 +11,7 @@ interface Props {
   copy: (text: string, id: string) => void;
   copiedId: string | null;
   present: boolean;
+  recording: boolean;
 }
 
 type Tab = 'content' | 'reference' | 'prompts' | 'notes';
@@ -44,23 +47,19 @@ function teachingFrames(blocks: Block[]): Frame[] {
       for (let i = 0; i < pages; i++) frames.push({ demo: block.demo, steps: block.demo.steps.slice(i * 3, i * 3 + 3), downloads: block.demo.downloads.slice(i * 3, i * 3 + 3) });
       const checks = [...block.demo.expected.map((item) => `Expected: ${item}`), ...block.demo.verification.map((item) => `Verify: ${item}`)];
       for (let i = 0; i < checks.length; i += 3) frames.push({ demo: block.demo, steps: [], downloads: [], checks: checks.slice(i, i + 3) });
-    } else if (['prose', 'callout', 'pending', 'image'].includes(block.kind)) frames.push({ block });
+    } else if (['prose', 'callout', 'image', 'diagram', 'component', 'prompt'].includes(block.kind)) frames.push({ block });
   }
   return frames;
 }
 
-export function TopicView({ section, topic, copy, copiedId, present }: Props) {
+export function TopicView({ section, topic, copy, copiedId, present, recording }: Props) {
   const [tab, setTab] = useState<Tab>('content');
   const [frame, setFrame] = useState(0);
   useEffect(() => setTab('content'), [topic.id]);
   useEffect(() => setFrame(0), [topic.id]);
   useEffect(() => { if (present) setTab('content'); }, [present]);
+  useEffect(() => { if (recording && tab === 'notes') setTab('content'); }, [recording, tab]);
   useLayoutEffect(() => { if (present) document.querySelector('.content')?.scrollTo({ top: 0, behavior: 'instant' }); }, [frame, present]);
-
-  const noteBlocks = useMemo(
-    () => topic.blocks.filter((b) => b.kind === 'notes').flatMap((b) => (b.kind === 'notes' ? b.text : [])),
-    [topic],
-  );
 
   const promptIds = useMemo(() => {
     const ids: string[] = [];
@@ -71,8 +70,8 @@ export function TopicView({ section, topic, copy, copiedId, present }: Props) {
     return [...new Set(ids)];
   }, [topic]);
 
-  const contentBlocks = topic.blocks.filter((b) => b.kind !== 'notes');
-  const summary = contentBlocks.find((b) => b.kind === 'prose' || b.kind === 'pending');
+  const contentBlocks = audienceBlocks(topic.blocks);
+  const summary = contentBlocks.find((b) => b.kind === 'prose' || b.kind === 'bullets' || b.kind === 'table');
   const visual = contentBlocks.find((b) => b.kind === 'diagram' || b.kind === 'image');
   const demonstrations = contentBlocks.filter((b) => b.kind === 'demo' || b.kind === 'prompt');
   const frames = teachingFrames(contentBlocks);
@@ -95,9 +94,9 @@ export function TopicView({ section, topic, copy, copiedId, present }: Props) {
     <article>
       <header className="topic-header">
         <div className="eyebrow">
-          Section {section.number} · {section.title.replace(/^Section \d+ — /, '')}
+          Section {section.number} · {sectionTitle(section)}
         </div>
-        <h1>{topic.title}</h1>
+        <h1>{topicTitle(topic)}</h1>
         <div className="meta">
           {topic.timestamp ?? section.timeRange}
           {topic.duration ? ` · ${topic.duration}` : ''}
@@ -114,13 +113,12 @@ export function TopicView({ section, topic, copy, copiedId, present }: Props) {
           >
             Prompts ({promptIds.length})
           </button>
-          <button
+          {!recording && <button
             className={`tab${tab === 'notes' ? ' active' : ''}`}
             onClick={() => setTab('notes')}
-            disabled={noteBlocks.length === 0}
           >
-            Instructor notes ({noteBlocks.length})
-          </button>
+            Instructor notes
+          </button>}
         </nav>
       </header>
 
@@ -128,15 +126,15 @@ export function TopicView({ section, topic, copy, copiedId, present }: Props) {
         <div className="teaching-frame">{(() => {
           const current = frames[Math.min(frame, frames.length - 1)];
           if ('block' in current) return current.image
-            ? <div className="presentation-pair"><BlockRenderer block={current.block} copy={copy} copiedId={copiedId} /><BlockRenderer block={current.image} copy={copy} copiedId={copiedId} /></div>
-            : <BlockRenderer block={current.block} copy={copy} copiedId={copiedId} />;
+            ? <div className="presentation-pair"><BlockRenderer block={current.block} copy={copy} copiedId={copiedId} audience /><BlockRenderer block={current.image} copy={copy} copiedId={copiedId} audience /></div>
+            : <BlockRenderer block={current.block} copy={copy} copiedId={copiedId} audience />;
           const prompt = current.demo.promptId ? promptMap[current.demo.promptId] : undefined;
           const text = current.demo.manualPrompt ?? prompt?.text;
           return <section className="presentation-demo">
             <h2 className="block-title">{current.demo.title}</h2>
             <p>{current.demo.useCase}</p>
             {prompt && <p><strong>AI tool:</strong> {prompt.targetApp}</p>}
-            {current.steps.length > 0 && <ol>{current.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+            {current.steps.length > 0 && <ol>{current.steps.map((step) => <li key={step}>{cleanAudienceText(step)}</li>)}</ol>}
             {current.checks && <ul>{current.checks.map((item) => <li key={item}>{item}</li>)}</ul>}
             {text && <button type="button" className="copy-btn" onClick={() => copy(text, `demo-${current.demo.title}`)}>{copiedId === `demo-${current.demo.title}` ? 'Copied ✓' : 'Copy prompt'}</button>}
             {current.downloads.length > 0 && <div className="dl-row">{current.downloads.map((file) => <a className="dl-link" key={file.path} href={file.path.startsWith('http') ? file.path : `/${file.path.replace(/^\//, '')}`} download={!file.path.startsWith('http')} target={file.path.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{file.label}</a>)}</div>}
@@ -153,27 +151,18 @@ export function TopicView({ section, topic, copy, copiedId, present }: Props) {
           <div>{summary && <BlockRenderer block={summary.kind === 'prose' ? { ...summary, text: summary.text.slice(0, 2) } : summary} copy={copy} copiedId={copiedId} />}</div>
           {visual && <BlockRenderer block={visual} copy={copy} copiedId={copiedId} />}
         </div>
-        <div className="instructor-workflows">{demonstrations.map((block, i) => <BlockRenderer key={i} block={block} copy={copy} copiedId={copiedId} />)}</div>
+        <div className="instructor-workflows">{demonstrations.map((block, i) => <BlockRenderer key={i} block={block} copy={copy} copiedId={copiedId} audience />)}</div>
       </>}
-      {tab === 'reference' && contentBlocks.map((block, i) => <BlockRenderer key={i} block={block} copy={copy} copiedId={copiedId} />)}
+      {tab === 'reference' && contentBlocks.map((block, i) => <BlockRenderer key={i} block={block} copy={copy} copiedId={copiedId} audience />)}
 
       {tab === 'prompts' &&
         promptIds.map((id) => {
           const p = promptMap[id];
           if (!p) return <div key={id} className="pending-box">PROMPT NOT FOUND: {id}</div>;
-          return <BlockRenderer key={id} block={{ kind: 'prompt', promptId: id }} copy={copy} copiedId={copiedId} />;
+          return <BlockRenderer key={id} block={{ kind: 'prompt', promptId: id }} copy={copy} copiedId={copiedId} audience />;
         })}
 
-      {tab === 'notes' && (
-        <div className="notes in-topic">
-          <h4>Instructor notes — {topic.title}</h4>
-          <ul>
-            {noteBlocks.map((n, i) => (
-              <li key={i}>{n}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {tab === 'notes' && !recording && <InstructorNotes key={`${section.id}/${topic.id}`} section={section} topic={topic} />}
     </article>
   );
 }

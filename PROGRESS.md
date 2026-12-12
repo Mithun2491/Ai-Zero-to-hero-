@@ -550,3 +550,9 @@ Next: inspect page 1 visuals and compare its content and associated frames; insp
 - Replaced the Section 01 pending placeholder with the user-supplied “The Shift to AI-Native Work” opening, exact 00:00–05:00 timing, teaching points, three workflow comparisons and opening hook. Existing industry examples remain optional supporting material. Updated CURRICULUM.md to identify the conversation as the source.
 - Production build passed. Content validation passed with two existing warnings that Section 01 has no demonstration. A no-screenshot browser check verified the heading, timing, hook and workflow comparisons. The full Playwright suite was not rerun.
 - The prior Section 06 task was stopped by the user while partially implemented; its resources and changes were not fully validated during this Section 01 task.
+
+## Recording-friendly UI cleanup
+
+- Added display-only title mappings and a shared audience-content filter; curriculum data and CURRICULUM.md remain unchanged. Added per-topic editable instructor and personal notes in localStorage, with save/cancel and non-overwriting JSON import/export. Recording Mode is persistent and hides notes, editing and internal indicators.
+- Verified TypeScript via the production build, content validation, all-topic recording view at 1920×1080 and 1366×768, note save/reload/cancel/import/export, and the complete 22-test Playwright suite with screenshots disabled. Automated layout checks do not replace an individual visual design review of every frame.
+- The recovered Section 07 and 08 content remains subject to original-source verification in the underlying curriculum.

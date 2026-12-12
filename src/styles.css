@@ -846,6 +846,12 @@ tbody tr:nth-child(even) { background: var(--code-bg); }
 .frame-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
 .frame-controls button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 8px 14px; }
 .frame-controls button:disabled { opacity: .45; cursor: default; }
+.recording .topbar [title^="Instructor notes"], .recording .rec-time, .recording .progress-track, .recording .topic-header .meta { display: none; }
+.notes textarea { display: block; width: 100%; margin: 6px 0 14px; padding: 10px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); resize: vertical; }
+.notes label { display: block; }
+.notes-text { white-space: pre-wrap; }
+.notes-actions { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.notes-actions span { color: var(--secondary); font-size: 13px; }
 
 .sim-badge {
   display: inline-block;
